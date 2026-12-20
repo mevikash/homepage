@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>meVikash — Vikash Meghwal | Materials Science, Surface Physics &amp; Scientific Systems</title>
+    <meta
+      name="description"
+      content="Personal academic and research headquarters of Vikash Meghwal (meVikash) — Ph.D. Researcher at UT Austin &amp; BS-MS IIT Kanpur alumnus. Scanning probe microscopy, ferrocenyl molecular films, computational physics, and scientific software."
+    />
+    <meta property="og:title" content="meVikash — Vikash Meghwal | Materials Science &amp; Scientific Systems" />
+    <meta
+      property="og:description"
+      content="Research in physical chemistry, surface science, STM/C-AFM characterization, DFT/Fortran simulations, and full-stack scientific instrumentation."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Server-side injected active database theme CSS & JSON to guarantee zero color flash -->
+    <!--MEVIKASH_THEME_INJECT-->
+    <script>
+      (function () {
+        try {
+          var root = document.documentElement;
+          // If the server already injected the live database theme, mirror it to localStorage
+          // so static fallbacks & next-visit cold boots stay synced instantaneously.
+          if (window.__MEVIKASH_THEME__ && window.__MEVIKASH_THEME__.palette) {
+            try {
+              localStorage.setItem('mevikash_theme_cache_v1', JSON.stringify(window.__MEVIKASH_THEME__));
+            } catch (e) {}
+            return;
+          }
+          // Otherwise restore the last known theme before first paint
+          var raw = localStorage.getItem('mevikash_theme_cache_v1');
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          var p = parsed && parsed.palette;
+          if (!p) return;
+          var map = {
+            '--accent-color': p.accent,
+            '--accent': p.accent,
+            '--accent-text': p.accentText,
+            '--accent-hover': p.accentHover,
+            '--accent-fg': p.accentFg,
+            '--accent-soft': p.accentSoft,
+            '--accent-border': p.accentBorder,
+            '--accent-glow': p.accentGlow,
+            '--bg-canvas': p.bgCanvas,
+            '--bg-surface': p.bgSurface,
+            '--bg-elevated': p.bgElevated,
+            '--border-subtle': p.borderSubtle,
+            '--text-primary': p.textPrimary,
+            '--text-secondary': p.textSecondary,
+            '--text-muted': p.textMuted,
+          };
+          for (var k in map) {
+            if (map[k]) root.style.setProperty(k, map[k]);
+          }
+          if (parsed.pageMaxWidth) root.style.setProperty('--page-max-width', parsed.pageMaxWidth);
+          root.style.colorScheme = p.mode === 'light' ? 'light' : 'dark';
+        } catch (e) {}
+      })();
+    </script>
+    <style id="mevikash-preloader-styles">
+      html,
+      body {
+        background-color: var(--bg-canvas, #06090f);
+        color: var(--text-primary, #f4f6fa);
+        margin: 0;
+      }
+
+      #mevikash-preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 28px;
+        background:
+          radial-gradient(ellipse 62% 52% at 50% 46%, var(--accent-glow, rgba(255, 255, 255, 0.04)) 0%, transparent 72%),
+          var(--bg-canvas, #06090f);
+        opacity: 1;
+        transform: scale(1);
+        transition: opacity 0.36s cubic-bezier(0.16, 1, 0.3, 1), transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: opacity, transform;
+        overflow: hidden;
+      }
+
+      #mevikash-preloader.is-done {
+        opacity: 0;
+        transform: scale(1.03);
+        pointer-events: none;
+      }
+
+      .mv-grid-bg {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.2;
+        background-image:
+          linear-gradient(to right, var(--border-subtle, rgba(255, 255, 255, 0.08)) 1px, transparent 1px),
+          linear-gradient(to bottom, var(--border-subtle, rgba(255, 255, 255, 0.08)) 1px, transparent 1px);
+        background-size: 64px 64px;
+        mask-image: radial-gradient(ellipse 58% 58% at 50% 50%, #000 18%, transparent 80%);
+        -webkit-mask-image: radial-gradient(ellipse 58% 58% at 50% 50%, #000 18%, transparent 80%);
+      }
+
+      .mv-corners {
+        position: fixed;
+        inset: 18px;
+        pointer-events: none;
+      }
+      .mv-corners span {
+        position: absolute;
+        width: 7px;
+        height: 7px;
+        background: var(--accent, #e4e4e7);
+        opacity: 0.85;
+      }
+      .mv-corners .tl { top: 0; left: 0; }
+      .mv-corners .tr { top: 0; right: 0; }
+      .mv-corners .bl { bottom: 0; left: 0; }
+      .mv-corners .br { bottom: 0; right: 0; }
+
+      .mv-emblem-stage {
+        position: relative;
+        width: 128px;
+        height: 128px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .mv-orbit-ring {
+        position: absolute;
+        inset: -12px;
+        border-radius: 9999px;
+        border: 1px dashed var(--accent-border, rgba(255, 255, 255, 0.28));
+        opacity: 0.55;
+        animation: mv-orbit-spin 9s linear infinite;
+      }
+
+      .mv-wave-ring {
+        position: absolute;
+        width: 56px;
+        height: 56px;
+        border-radius: 9999px;
+        border: 1.25px solid var(--accent, #e4e4e7);
+        opacity: 0;
+        animation: mv-tunnel-wave 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      }
+      .mv-wave-ring.delay {
+        animation-delay: 1.05s;
+      }
+
+      .mv-hex-svg {
+        width: 108px;
+        height: 108px;
+        overflow: visible;
+        position: relative;
+        z-index: 2;
+      }
+
+      .mv-hex-outer {
+        stroke: var(--accent, #e4e4e7);
+        stroke-width: 1.8;
+        fill: var(--bg-surface, rgba(15, 19, 26, 0.85));
+        stroke-dasharray: 256;
+        stroke-dashoffset: 256;
+        animation: mv-draw-hex 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards, mv-hex-breathe 2.6s ease-in-out 1.35s infinite;
+      }
+
+      .mv-hex-inner {
+        stroke: var(--text-primary, #f4f6fa);
+        stroke-opacity: 0.72;
+        stroke-width: 1.15;
+        fill: none;
+        transform-origin: 50% 50%;
+        stroke-dasharray: 140;
+        stroke-dashoffset: 140;
+        animation: mv-draw-diamond 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.16s forwards, mv-diamond-phase 4.2s cubic-bezier(0.45, 0, 0.55, 1) 1.2s infinite;
+      }
+
+      .mv-scanline {
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        height: 1.5px;
+        z-index: 3;
+        background: linear-gradient(90deg, transparent, var(--accent, #e4e4e7), transparent);
+        box-shadow: 0 0 14px var(--accent, #e4e4e7);
+        opacity: 0.9;
+        animation: mv-stm-raster 1.65s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+      }
+
+      .mv-core-atom {
+        fill: var(--accent, #e4e4e7);
+        transform-origin: 50% 50%;
+        animation: mv-core-pulse 1.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      }
+
+      .mv-vertex-atom {
+        fill: var(--accent, #e4e4e7);
+        opacity: 0;
+        transform-origin: center;
+        animation: mv-node-ignite 1.9s ease-in-out infinite;
+      }
+      .mv-vertex-atom.v2 { animation-delay: 0.3s; }
+      .mv-vertex-atom.v3 { animation-delay: 0.6s; }
+
+      .mv-wordmark {
+        position: relative;
+        z-index: 2;
+        font-family: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 26px;
+        line-height: 1;
+        letter-spacing: 0.16em;
+        opacity: 0;
+        transform: translate3d(0, 8px, 0);
+        animation: mv-wordmark-settle 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.14s forwards;
+      }
+      .mv-wordmark .me {
+        font-weight: 400;
+        color: var(--text-primary, #f4f6fa);
+      }
+      .mv-wordmark .vk {
+        font-weight: 600;
+        color: var(--accent-text, var(--accent, #e4e4e7));
+      }
+
+      .mv-progress-track {
+        position: relative;
+        z-index: 2;
+        width: 172px;
+        height: 1.5px;
+        background: var(--border-subtle, rgba(255, 255, 255, 0.14));
+        overflow: hidden;
+      }
+      .mv-progress-bar {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 48%;
+        background: linear-gradient(90deg, transparent, var(--accent, #e4e4e7), transparent);
+        animation: mv-beam-sweep 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      }
+
+      @keyframes mv-draw-hex {
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes mv-hex-breathe {
+        0%, 100% { stroke-opacity: 0.92; }
+        50% { stroke-opacity: 0.52; }
+      }
+      @keyframes mv-draw-diamond {
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes mv-diamond-phase {
+        0%, 100% { transform: rotate(0deg) scale(1); }
+        50% { transform: rotate(180deg) scale(0.92); }
+      }
+      @keyframes mv-orbit-spin {
+        to { transform: rotate(360deg); }
+      }
+      @keyframes mv-tunnel-wave {
+        0% { transform: scale(0.45); opacity: 0.65; }
+        100% { transform: scale(2.35); opacity: 0; }
+      }
+      @keyframes mv-stm-raster {
+        0% { transform: translate3d(0, -44px, 0); opacity: 0; }
+        15% { opacity: 0.9; }
+        85% { opacity: 0.9; }
+        100% { transform: translate3d(0, 44px, 0); opacity: 0; }
+      }
+      @keyframes mv-core-pulse {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.26); opacity: 0.72; }
+      }
+      @keyframes mv-node-ignite {
+        0%, 100% { opacity: 0.25; }
+        45% { opacity: 1; }
+      }
+      @keyframes mv-wordmark-settle {
+        to {
+          opacity: 1;
+          letter-spacing: -0.02em;
+          transform: translate3d(0, 0, 0);
+        }
+      }
+      @keyframes mv-beam-sweep {
+        0% { transform: translate3d(-110%, 0, 0); }
+        100% { transform: translate3d(260%, 0, 0); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .mv-orbit-ring,
+        .mv-wave-ring,
+        .mv-scanline,
+        .mv-core-atom,
+        .mv-vertex-atom,
+        .mv-progress-bar {
+          animation: none !important;
+        }
+        .mv-hex-outer,
+        .mv-hex-inner,
+        .mv-wordmark {
+          stroke-dashoffset: 0 !important;
+          opacity: 1 !important;
+          transform: none !important;
+          letter-spacing: -0.02em !important;
+          animation: none !important;
+        }
+        .mv-progress-bar {
+          width: 100%;
+          opacity: 0.75;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased">
+    <div id="mevikash-preloader" role="status" aria-label="Loading meVikash">
+      <div class="mv-grid-bg" aria-hidden="true"></div>
+      <div class="mv-corners" aria-hidden="true">
+        <span class="tl"></span>
+        <span class="tr"></span>
+        <span class="bl"></span>
+        <span class="br"></span>
+      </div>
+      <div class="mv-emblem-stage" aria-hidden="true">
+        <div class="mv-orbit-ring"></div>
+        <div class="mv-wave-ring"></div>
+        <div class="mv-wave-ring delay"></div>
+        <div class="mv-scanline"></div>
+        <svg class="mv-hex-svg" viewBox="0 0 100 100" fill="none">
+          <polygon
+            class="mv-hex-outer"
+            points="50,8 86.4,29 86.4,71 50,92 13.6,71 13.6,29"
+          />
+          <polygon
+            class="mv-hex-inner"
+            points="50,24 72,50 50,76 28,50"
+          />
+          <circle class="mv-core-atom" cx="50" cy="50" r="6.5" />
+          <circle class="mv-vertex-atom v1" cx="50" cy="8" r="3.6" />
+          <circle class="mv-vertex-atom v2" cx="86.4" cy="71" r="3.6" />
+          <circle class="mv-vertex-atom v3" cx="13.6" cy="71" r="3.6" />
+        </svg>
+      </div>
+      <div class="mv-wordmark" aria-hidden="true">
+        <span class="me">me</span><span class="vk">Vikash</span>
+      </div>
+      <div class="mv-progress-track" aria-hidden="true">
+        <div class="mv-progress-bar"></div>
+      </div>
+    </div>
+
+    <div id="root"></div>
+    <script>
+      window.__MEVIKASH_START_MS__ = Date.now();
+      window.__dismissMeVikashLoader__ = function () {
+        var el = document.getElementById('mevikash-preloader');
+        if (!el || el.dataset.dismissed === '1') return;
+        el.dataset.dismissed = '1';
+        var elapsed = Date.now() - (window.__MEVIKASH_START_MS__ || 0);
+        var wait = Math.max(0, 320 - elapsed);
+        setTimeout(function () {
+          el.classList.add('is-done');
+          setTimeout(function () {
+            if (el && el.parentNode) el.parentNode.removeChild(el);
+          }, 420);
+        }, wait);
+      };
+      // Safety valve so the preloader can never hang if something fails offline
+      setTimeout(function () {
+        if (window.__dismissMeVikashLoader__) window.__dismissMeVikashLoader__();
+      }, 4500);
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

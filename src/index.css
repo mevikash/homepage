@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+
+  /* Map legacy amber utility tokens to the active adaptive theme palette so changing color in Admin Studio recolors the entire website seamlessly */
+  --color-amber-200: var(--accent-hover);
+  --color-amber-300: var(--accent-hover);
+  --color-amber-400: var(--accent-text);
+  --color-amber-500: var(--accent);
+  --color-amber-600: var(--accent);
+  --color-amber-700: var(--accent-text);
+}
+
+@layer base {
+  :root {
+    --font-display: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Neutral pre-hydration defaults; exact active database palette is injected in <head> before paint */
+    --accent-color: #cbd5e1;
+    --accent: #cbd5e1;
+    --accent-text: #e2e8f0;
+    --accent-hover: #f8fafc;
+    --accent-fg: #05080d;
+    --accent-soft: rgba(203, 213, 225, 0.10);
+    --accent-border: rgba(203, 213, 225, 0.36);
+    --accent-glow: rgba(203, 213, 225, 0.05);
+
+    --bg-canvas: #06090f;
+    --bg-surface: #0b1019;
+    --bg-elevated: #111827;
+    --border-subtle: #1e293b;
+
+    --text-primary: #f4f6fa;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+
+    --page-max-width: 1360px;
+    color-scheme: dark;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes subtle-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-subtle-drift {
+  animation: subtle-drift 6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

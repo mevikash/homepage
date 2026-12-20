@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${SQL_DB_NAME:-aetheris_academic}
+      POSTGRES_USER: ${SQL_USER:-aetheris_app}
+      POSTGRES_PASSWORD: ${SQL_PASSWORD:-change_me_in_production}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${SQL_USER:-aetheris_app} -d ${SQL_DB_NAME:-aetheris_academic}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      SQL_HOST: postgres
+      SQL_PORT: 5432
+      SQL_DB_NAME: ${SQL_DB_NAME:-aetheris_academic}
+      SQL_USER: ${SQL_USER:-aetheris_app}
+      SQL_PASSWORD: ${SQL_PASSWORD:-change_me_in_production}
+      SESSION_SECRET: ${SESSION_SECRET}
+      ADMIN_PASSCODE: ${ADMIN_PASSCODE}
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      APP_URL: ${APP_URL:-http://localhost:3000}
+
+volumes:
+  pgdata:
