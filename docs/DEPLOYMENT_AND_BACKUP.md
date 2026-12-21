@@ -43,7 +43,7 @@ docker compose up -d --build
 
 ## 4. GitHub Pages
 
-The GitHub Pages workflow publishes the Vite client at `https://mevikash.github.io/host/`.
+The GitHub Pages workflow publishes the Vite client at `https://mevikash.github.io/homepage/`.
 GitHub Pages cannot run the Express API or PostgreSQL database required by the public CMS,
 admin dashboard, and private vault. Those features need a separately hosted backend; deploying
 the static client alone does not provide API-backed site content or admin functionality.
